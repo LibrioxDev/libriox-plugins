@@ -1,0 +1,58 @@
+# LibrioX 插件市场
+
+[LibrioX](https://libriox.com) 的社区插件仓库。插件代码直接住在这里，
+开发者以 Pull Request 提交或更新（Raycast 模式）。
+
+应用里「设置 → 插件 → 市场」读的就是本仓库根目录的 `registry.json`，
+安装时按索引里的 id 去 `plugins/<id>/` 取文件。读取走
+`raw.githubusercontent.com`，取不到时回退 jsDelivr 镜像（约 12 小时缓存）。
+
+## 仓库结构
+
+```
+registry.json            市场索引：{ "plugins": [ … ] }
+plugins/<id>/manifest.json   插件清单（id 必须与索引里的 id 一致）
+plugins/<id>/main.js         入口模块（或 manifest.main 指定的文件）
+plugins/<id>/…               manifest 声明之外的附加文件，需列进索引的 files
+```
+
+`registry.json` 里每个条目：
+
+| 字段 | 必填 | 说明 |
+| --- | --- | --- |
+| `id` | ✅ | 小写字母、数字、连字符，≤64 字符；同时是目录名 |
+| `name` | ✅ | 展示名 |
+| `version` | ✅ | 语义化版本，须与 manifest 一致 |
+| `description` | | 一句话说明 |
+| `author` | | 作者 |
+| `minAppVersion` | | 支持的最低 LibrioX 版本，如 `0.4.0` |
+| `permissions` | | 权限列表，须与 manifest 一致 |
+| `files` | | 入口之外还需要下载的文件，相对插件目录 |
+
+索引是**声明**，`plugins/<id>/manifest.json` 才是**权威**：应用安装前会
+重新校验清单，id 对不上直接拒绝。
+
+## 权限
+
+只接受以下权限，安装前会在同意对话框里逐条展示给用户：
+
+`reader:modes`、`ui:themes`、`shelf:read`、`shelf:write`、
+`annotations:read`、`annotations:write`、`conversations:read`、
+`agent:tools`、`service:network`、`service:llm`、`service:clipboard`
+
+按最小够用申请。多要一条就少一批愿意点「安装」的人。
+
+## 提交一个插件
+
+1. Fork 本仓库，新建 `plugins/<你的插件 id>/`，放进 `manifest.json` 与入口模块。
+2. 在 `registry.json` 的 `plugins` 数组里追加对应条目。
+3. 本地跑一遍 `node scripts/validate.mjs`，全绿再提 PR。
+4. PR 会自动跑同一套校验：索引与清单一致、id 形状、权限白名单、文件存在。
+
+插件写法与可用 API 见 LibrioX 的插件系统文档。
+
+## 不收什么
+
+- 需要绕过 DRM 或从付费源抓取正版内容的插件。
+- 把用户的书、标注或对话往第三方服务外传而不明说的插件。
+- 打包压缩后无法审阅的产物（提交可读的源码；构建产物请一并提供构建脚本）。
