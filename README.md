@@ -51,6 +51,31 @@ plugins/<id>/…               manifest 声明之外的附加文件，需列进�
 
 插件写法与可用 API 见 LibrioX 的插件系统文档。
 
+## 索引签名与交付
+
+客户端先验证索引签名，再解析 `registry.json`。维护者使用独立于 app
+自动更新密钥的市场密钥，为最终索引的精确字节生成 `registry.json.sig`；
+公开的 `marketplace.pub` 与签名可以提交，私钥及密码不得进入仓库。
+索引任何字节变化（包括格式化和换行）后都需重新签名。
+
+使用 minisign 的维护者可在最终索引准备好后执行（私钥路径由维护者填写）：
+
+```bash
+minisign -Sm registry.json -s /安全目录/marketplace.key -x registry.json.sig
+minisign -Vm registry.json -p marketplace.pub -x registry.json.sig
+node scripts/verify-signature.mjs
+```
+
+签名检查默认读取仓库根的公开文件，也支持显式的 `--registry`、
+`--signature`、`--key` 参数。`--key` 可以是公开文件路径或公钥行，
+不得传入私钥。检查支持 raw minisign 和整体 base64 包装的签名，
+拒绝缺失、失配、legacy 签名以及无效编码。
+
+现有 validate workflow 先运行声明与签名检查的测试，再对正式索引执行
+验签。缺少正式公钥或签名时该检查会失败；测试 fixture 不能代替生产输入。
+PR 修改索引后应由有权限的维护者完成签名，不能通过跳过验签来合入。
+客户端还必须嵌入相同市场公钥；仅提交签名文件不能修复携带空公钥的旧版 app。
+
 ## 不收什么
 
 - 需要绕过 DRM 或从付费源抓取正版内容的插件。

@@ -3,8 +3,9 @@
   "private": true,
   "scripts": {
     "typecheck": "tsc --noEmit",
-    "test": "node --test tests/declaration-contract.test.mjs",
-    "validate": "node scripts/validate.mjs"
+    "test": "node --test tests/declaration-contract.test.mjs scripts/verify-signature.test.mjs",
+    "validate": "node scripts/validate.mjs",
+    "verify-signature": "node scripts/verify-signature.mjs"
   },
   "devDependencies": {
     "typescript": "5.8.3"

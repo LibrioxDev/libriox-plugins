@@ -20,3 +20,8 @@ jobs:
       - run: bun run typecheck
       - run: bun run test
       - run: node scripts/validate.mjs
+      # 发布门禁：registry.json 必须携带对其精确字节的 minisign 签名
+      # （scripts/verify-signature.mjs）。公钥缺失、签名缺失或不匹配都
+      # 失败 —— 在正式 key 与签名落地之前这里预期是红的，不许为了变绿
+      # 而跳过。
+      - run: node scripts/verify-signature.mjs
