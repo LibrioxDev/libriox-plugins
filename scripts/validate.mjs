@@ -11,7 +11,6 @@ import { readFileSync, existsSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 
 const PERMISSIONS = new Set([
-  "reader:modes",
   "ui:themes",
   "shelf:read",
   "shelf:write",
@@ -22,6 +21,7 @@ const PERMISSIONS = new Set([
   "service:network",
   "service:llm",
   "service:clipboard",
+  "service:tts",
 ]);
 
 const ID = /^[a-z0-9-]{1,64}$/;

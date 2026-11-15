@@ -36,9 +36,9 @@ plugins/<id>/…               manifest 声明之外的附加文件，需列进�
 
 只接受以下权限，安装前会在同意对话框里逐条展示给用户：
 
-`reader:modes`、`ui:themes`、`shelf:read`、`shelf:write`、
+`ui:themes`、`shelf:read`、`shelf:write`、
 `annotations:read`、`annotations:write`、`conversations:read`、
-`agent:tools`、`service:network`、`service:llm`、`service:clipboard`
+`agent:tools`、`service:network`、`service:llm`、`service:clipboard`、`service:tts`
 
 按最小够用申请。多要一条就少一批愿意点「安装」的人。
 
@@ -56,3 +56,12 @@ plugins/<id>/…               manifest 声明之外的附加文件，需列进�
 - 需要绕过 DRM 或从付费源抓取正版内容的插件。
 - 把用户的书、标注或对话往第三方服务外传而不明说的插件。
 - 打包压缩后无法审阅的产物（提交可读的源码；构建产物请一并提供构建脚本）。
+
+## TypeScript API 声明
+
+公共 API 1.2.0 的独立类型声明位于 [`types/plugin-api.d.ts`](types/plugin-api.d.ts)，
+仅提供类型，请使用 `import type`。来源映射、同步步骤与边界见
+[`types/README.md`](types/README.md)。
+
+本地检查：`bun install --frozen-lockfile`、`bun run typecheck`、
+`bun run test`、`node scripts/validate.mjs`。
